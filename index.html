@@ -30,7 +30,8 @@
     <div class="issue-tab-bar">
       <label for="issueSelect" class="tab-label">週報期數：</label>
       <select id="issueSelect" class="select-dropdown" onchange="switchIssueDropdown(this.value)">
-        <option value="issue-09" selected>Issue #09 (2026.11.17)</option>
+        <option value="issue-10" selected>Issue #10 (2026.11.24)</option>
+        <option value="issue-09">Issue #09 (2026.11.17)</option>
         <option value="special-kb">特刊：知識庫升級報告 (2026.11)</option>
         <option value="issue-08">Issue #08 (2026.11.10)</option>
         <option value="issue-07">Issue #07 (2026.11.03)</option>
@@ -44,9 +45,94 @@
     </div>
 
     <!-- ======================================================================= -->
+    <!-- 🌟 ISSUE #10 (2026.11.24 本週最新第 10 次週報) -->
+    <!-- ======================================================================= -->
+    <div id="issue-10" class="issue-content-panel active">
+
+      <section class="hero-box">
+        <div class="hero-meta">
+          <div class="issue-selector">
+            <span class="issue-label">週別：</span>
+            <span class="issue-badge-text">Issue #10 (2026-W48)</span>
+          </div>
+        </div>
+
+        <!-- ✏️ 週報主標題 (可直接修改) -->
+        <h2 class="hero-title">AI 美術 Agent 週報 Issue #10<br />Spine 優化系列上架</h2>
+
+        <!-- ✏️ 週報總體摘要說明 (可直接修改) -->
+        <p class="hero-desc">
+          本期介紹 11/17～11/24 新收進知識庫的 Spine 優化系列：動作修順、動作換皮、對位原始檔三支 SKILL，並分享用量不夠用時的省用量技巧。
+        </p>
+      </section>
+
+      <main>
+        <div class="projects-list">
+
+          <!-- ✏️ Issue #10 - 重點項目 1：Spine 優化系列 -->
+          <article class="project-card">
+            <div class="card-top">
+              <div class="card-title-group">
+                <div class="rank-badge">01</div>
+                <div>
+                  <h3 class="project-title">🦴 Spine 優化系列</h3>
+                  <div class="project-badges">
+                    <span class="badge badge-dev">👤 開發者：志偉／孟孟</span>
+                    <span class="badge cat-spine">Spine / 動作優化</span>
+                  </div>
+                  <div class="skill-call-row">🧩 Spine 動作修順：跟 Claude 說「這個 Spine 動作不自然，照動畫法則幫我修」（SKILL：<code>spine-anim-polish</code>）</div>
+                  <div class="skill-call-row">🧩 Spine 動作換皮：跟 Claude 說「舊的動作套到新角色」（SKILL：<code>spine-motion-reskin</code>）</div>
+                  <div class="skill-call-row">🧩 Spine 對位原始檔：跟 Claude 說「外包的 Spine 位置跟原始檔不一樣」（SKILL：<code>spine-align-to-original</code>）</div>
+                </div>
+              </div>
+            </div>
+            <div class="dimensions-grid">
+              <div class="dim-box dim-reason"><div class="dim-title">💡 開發原因</div><div class="dim-content">• 外包交回的動作不自然：配件自己甩、布像一塊板、手腕抖、手上的東西沒跟手
+• 換皮角色只有新圖，動作要從頭重做
+• 外包交回的 Spine 位置跑掉，跟原始檔對不上</div></div>
+              <div class="dim-box dim-status"><div class="dim-title">🚀 目前狀態</div><div class="dim-content">• <b>動作修順</b>：先量出每段問題給人確認，再照動畫法則改，配件甩動照 Blender 物理算；另存新版，附左右對比網頁
+• <b>動作換皮</b>：整副舊骨架和動作照搬，新圖掛到同部位的骨頭；首案招財金牛，豹的 Win 動作換成牛
+• <b>對位原始檔</b>：量兩邊畫面上的實際位置，補位移、數字骨頭大小對回原始檔，附比對網頁（比對工具找出不一樣，這支負責修）</div></div>
+              <div class="dim-box dim-bottleneck"><div class="dim-title">⚠️ 瓶頸</div><div class="dim-content">• 都是剛上架的新工具，目前各只跑過一兩個案子</div></div>
+              <div class="dim-box dim-goals"><div class="dim-title">🎯 未來目標</div><div class="dim-content">• 外包交回後「比對 → 對位 → 修順」串成一條固定流程</div></div>
+            </div>
+            <div class="media-box-wrapper">
+              <div class="media-header-label">🎬 成果展示（待補影片／截圖）</div>
+            </div>
+          </article>
+
+        </div>
+
+        <section class="sharing-section-title">
+          <h2 class="sharing-h2"><span>🤝 跨部門 AI 技巧與經驗分享</span></h2>
+        </section>
+
+        <!-- ✏️ AI 技巧分享 -->
+        <article class="sharing-card">
+          <h3 class="sharing-title">💡 用量不夠用？讓 AI 用得更省</h3>
+          <div class="software-row">
+            <span class="software-label">🛠️ 使用軟體 / 工具：</span>
+            <span class="badge-software">Claude</span>
+            <span class="badge-software">Codex</span>
+          </div>
+          <div class="sharing-desc-box">
+            <div class="sharing-desc-title">📝 技巧說明與應用亮點：</div>
+            <div class="sharing-bullets">持續在用知識庫的人，會開始遇到用量不夠用的問題，可以從三個方向省：
+1. 多元分工：不一定全部都用 Claude，部分任務可以轉給 Codex 等其他 AI 做
+2. 注意使用量：留意哪些事情特別燒用量
+3. 規劃優化流程：發現做某件事很燒用量，直接問 AI「能不能自己提案怎麼優化」，讓它改成更省的做法</div>
+          </div>
+        </article>
+
+      </main>
+
+    </div>
+
+
+    <!-- ======================================================================= -->
     <!-- 🌟 ISSUE #09 (2026.11.17 本週最新第 9 次週報) -->
     <!-- ======================================================================= -->
-    <div id="issue-09" class="issue-content-panel active">
+    <div id="issue-09" class="issue-content-panel">
 
       <section class="hero-box">
         <div class="hero-meta">
