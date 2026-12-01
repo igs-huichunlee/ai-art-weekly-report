@@ -30,7 +30,8 @@
     <div class="issue-tab-bar">
       <label for="issueSelect" class="tab-label">週報期數：</label>
       <select id="issueSelect" class="select-dropdown" onchange="switchIssueDropdown(this.value)">
-        <option value="issue-10" selected>Issue #10 (2026.11.24)</option>
+        <option value="issue-11" selected>Issue #11 (2026.12.01)</option>
+        <option value="issue-10">Issue #10 (2026.11.24)</option>
         <option value="issue-09">Issue #09 (2026.11.17)</option>
         <option value="special-kb">特刊：知識庫升級報告 (2026.11)</option>
         <option value="issue-08">Issue #08 (2026.11.10)</option>
@@ -45,9 +46,147 @@
     </div>
 
     <!-- ======================================================================= -->
+    <!-- 🌟 ISSUE #11 (2026.12.01 本週最新第 11 次週報) -->
+    <!-- ======================================================================= -->
+    <div id="issue-11" class="issue-content-panel active">
+
+      <section class="hero-box">
+        <div class="hero-meta">
+          <div class="issue-selector">
+            <span class="issue-label">週別：</span>
+            <span class="issue-badge-text">Issue #11 (2026-W49)</span>
+          </div>
+        </div>
+
+        <!-- ✏️ 週報主標題 (可直接修改) -->
+        <h2 class="hero-title">AI 美術 Agent 週報 Issue #11<br />進專案、發包前先把關</h2>
+
+        <!-- ✏️ 週報總體摘要說明 (可直接修改) -->
+        <p class="hero-desc">
+          本期介紹 11/24～12/1 的 2 項重點：競技麻將手臂匯入 Creator、換皮發包前先盤點沒用到的舊檔，並分享 Spine 表演先過關鍵姿勢再動手的做法。
+        </p>
+      </section>
+
+      <main>
+        <div class="projects-list">
+
+          <!-- ✏️ Issue #11 - 重點項目 1：競技麻將手臂匯入 Creator -->
+          <article class="project-card">
+            <div class="card-top">
+              <div class="card-title-group">
+                <div class="rank-badge">01</div>
+                <div>
+                  <h3 class="project-title">🀄 競技麻將手臂匯入 Creator</h3>
+                  <div class="project-badges">
+                    <span class="badge badge-dev">👤 開發者：韋中</span>
+                    <span class="badge cat-3d">3D / Creator</span>
+                  </div>
+                  <div class="skill-call-row">🧩 怎麼叫：跟 Claude 說「新角色幫我匯入 Creator」（SKILL：<code>mjhand-creator-import</code>）</div>
+                </div>
+              </div>
+            </div>
+            <div class="dimensions-grid">
+              <div class="dim-box dim-reason"><div class="dim-title">💡 開發原因</div><div class="dim-content">• FBX 放進 Creator 只是一個模型：動畫是一整條，材質也不是專案統一的，程式還不能用
+• 以前照上一個角色複製再手動改，切點、名稱、材質一個沒對到就出錯
+• 美術交來的 FBX 本身有問題時，Creator 不會提示，只會「看起來怪怪的」</div></div>
+              <div class="dim-box dim-status"><div class="dim-title">🚀 目前狀態</div><div class="dim-content">• 放進去之前先檢查 FBX：面朝內（裡外相反）、夾帶多餘物件、左手其實是右手複製的
+• 自動建資料夾和材質，動畫切成 11 段固定名稱（左手切 3 段，長度會自己量）
+• 做成材質、動畫都掛好的角色檔，程式直接拿去用</div></div>
+              <div class="dim-box dim-bottleneck"><div class="dim-title">⚠️ 瓶頸</div><div class="dim-content">• 不會修 FBX，有問題只能請美術從 MAX 重新輸出</div></div>
+              <div class="dim-box dim-goals"><div class="dim-title">🎯 未來目標</div><div class="dim-content">• 之後新角色都照這套進專案</div></div>
+            </div>
+            <div class="media-box-wrapper">
+              <div class="media-header-label">🎬 成果展示（待補影片／截圖）</div>
+            </div>
+          </article>
+          <!-- ✏️ Issue #11 - 重點項目 2：換皮流程：發包前先盤點沒用到的舊檔 -->
+          <article class="project-card">
+            <div class="card-top">
+              <div class="card-title-group">
+                <div class="rank-badge">02</div>
+                <div>
+                  <h3 class="project-title">🧾 換皮流程：發包前先盤點沒用到的舊檔</h3>
+                  <div class="project-badges">
+                    <span class="badge badge-dev">👤 開發者：兔兔</span>
+                    <span class="badge cat-ui">SLOT / 換皮</span>
+                  </div>
+                  <div class="skill-call-row">🧩 怎麼叫：跟 Claude 說「我要做換皮專案」（SKILL：<code>reskin-workflow</code>）</div>
+                </div>
+              </div>
+            </div>
+            <div class="dimensions-grid">
+              <div class="dim-box dim-reason"><div class="dim-title">💡 開發原因</div><div class="dim-content">• 換皮照舊遊戲的檔案發包，遊戲根本沒用到的舊圖、舊動畫也一起做，白花錢</div></div>
+              <div class="dim-box dim-status"><div class="dim-title">🚀 目前狀態</div><div class="dim-content">• 開工時就一起盤點：比對遊戲專案和神燈的資料，找出程式沒用到的圖和動畫
+• 寫成〈舊檔未使用盤點〉，每一項都附根據，發包時直接排除
+• 判斷不了的（例：預設皮膚被標成沒用到）列成清單先問程式</div></div>
+              <div class="dim-box dim-bottleneck"><div class="dim-title">⚠️ 瓶頸</div><div class="dim-content">• 還在試跑，目前只跑過雷霆金幣一款</div></div>
+              <div class="dim-box dim-goals"><div class="dim-title">🎯 未來目標</div><div class="dim-content">• 填外包規格時直接拿盤點結果用，不做的項目不發包</div></div>
+            </div>
+            <div class="media-box-wrapper">
+              <div class="media-header-label">🎬 成果展示（待補影片／截圖）</div>
+            </div>
+          </article>
+
+        </div>
+
+        <section class="sharing-section-title">
+          <h2 class="sharing-h2"><span>🤝 跨部門 AI 技巧與經驗分享</span></h2>
+        </section>
+
+        <!-- ✏️ AI 技巧分享 -->
+        <article class="sharing-card">
+          <h3 class="sharing-title">💡 Spine 表演先過關鍵姿勢再動手</h3>
+          <div class="software-row">
+            <span class="software-label">🛠️ 使用軟體 / 工具：</span>
+            <span class="badge-software">Claude</span>
+            <span class="badge-software">Spine</span>
+            <span class="badge-software">ArtStock</span>
+          </div>
+          <div class="sharing-desc-box">
+            <div class="sharing-desc-title">📝 技巧說明與應用亮點：</div>
+            <div class="sharing-bullets">1. 讓 AI 做 Spine 表演前，先出關鍵姿勢的 GIF 確認方向，確認了才改 Spine，避免做完才發現不是要的、整個白做
+2. 設計表演前先查參考：美術部的 AI Spine 動作資料庫＋ArtStock 舊專案，再跟「不查參考」的版本並排比較
+3. GIF 照實際時間播放，每個姿勢標名稱和秒數
+4. 目前還在測試，首案是熔岩爆發 Symbol_05（刀＋刀鞘）</div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 16px;">
+            <div class="example-frame-wrapper" style="flex: 0 1 300px; min-width: 0;">
+              <div class="example-frame-label">🖼️ 動手前：關鍵姿勢 GIF（實際時間）</div>
+              <div class="media-box">
+                <video class="sync-video" src="Issue %2311 (2026-W49)/關鍵姿勢_Symbol05_Win.mp4" muted playsinline style="width: 100%; display: block; object-fit: contain;"></video>
+              </div>
+            </div>
+            <div class="example-frame-wrapper" style="flex: 0 1 300px; min-width: 0;">
+              <div class="example-frame-label">🎬 做完：Spine 成品（Win 動作）</div>
+              <div class="media-box">
+                <video class="sync-video" src="Issue %2311 (2026-W49)/Spine成品_Symbol05_Win.mp4" muted playsinline style="width: 100%; display: block; object-fit: contain;"></video>
+              </div>
+            </div>
+          </div>
+          <script>
+            // 兩支影片同時開始、其中一支播完就一起從頭播，節奏才會對齊
+            (function () {
+              var vs = document.querySelectorAll('#issue-11 .sync-video');
+              function restart() { vs.forEach(function (v) { v.currentTime = 0; v.play().catch(function () {}); }); }
+              var ready = 0;
+              vs.forEach(function (v) {
+                v.addEventListener('ended', restart);
+                if (v.readyState >= 3) ready++; else v.addEventListener('canplaythrough', function () { if (++ready === vs.length) restart(); }, { once: true });
+              });
+              if (ready === vs.length) restart();
+            })();
+          </script>
+        </article>
+
+      </main>
+
+    </div>
+
+
+    <!-- ======================================================================= -->
     <!-- 🌟 ISSUE #10 (2026.11.24 本週最新第 10 次週報) -->
     <!-- ======================================================================= -->
-    <div id="issue-10" class="issue-content-panel active">
+    <div id="issue-10" class="issue-content-panel">
 
       <section class="hero-box">
         <div class="hero-meta">
