@@ -30,7 +30,8 @@
     <div class="issue-tab-bar">
       <label for="issueSelect" class="tab-label">週報期數：</label>
       <select id="issueSelect" class="select-dropdown" onchange="switchIssueDropdown(this.value)">
-        <option value="issue-11" selected>Issue #11 (2026.12.01)</option>
+        <option value="special-pstack" selected>特刊：pstack × Matt 應用報告 (2026.12)</option>
+        <option value="issue-11">Issue #11 (2026.12.01)</option>
         <option value="issue-10">Issue #10 (2026.11.24)</option>
         <option value="issue-09">Issue #09 (2026.11.17)</option>
         <option value="special-kb">特刊：知識庫升級報告 (2026.11)</option>
@@ -46,9 +47,170 @@
     </div>
 
     <!-- ======================================================================= -->
+    <!-- 🌟 特刊：pstack × Matt 應用報告 (2026.12) -->
+    <!-- ======================================================================= -->
+    <div id="special-pstack" class="issue-content-panel active">
+
+      <section class="hero-box">
+        <div class="hero-meta">
+          <div class="issue-selector">
+            <span class="issue-label">特刊：</span>
+            <span class="issue-badge-text">pstack × Matt 應用報告 (2026.12)</span>
+          </div>
+        </div>
+        <h2 class="hero-title">pstack × Matt Pocock<br />優化AI應該「怎麼做事」</h2>
+        <p class="hero-desc">
+          11/25 評估後挑出適合美術的觀念收進知識庫。這份報告整理評估結果、收納方式、改版後的實際例子與未來規劃。
+        </p>
+        <div class="kpi-row">
+          <div class="kpi-tile"><div class="kpi-num">98</div><div class="kpi-unit">支原始 skill 讀過</div></div>
+          <div class="kpi-tile"><div class="kpi-num">3</div><div class="kpi-unit">條新規則</div></div>
+          <div class="kpi-tile"><div class="kpi-num">10</div><div class="kpi-unit">支 skill 補強</div></div>
+          <div class="kpi-tile"><div class="kpi-num">−43%</div><div class="kpi-unit">規則檔大小</div></div>
+        </div>
+      </section>
+
+      <main>
+        <section class="sharing-section-title">
+          <h2 class="sharing-h2"><span>🔎 評估結果</span></h2>
+        </section>
+        <article class="sharing-card">
+          <h3 class="sharing-title">兩套都不整包裝，只取觀念：前段參考 Matt、後段參考 pstack</h3>
+          <div class="sharing-desc-box">
+            <div class="compare-wrap">
+              <table class="compare-table">
+                <tr><th></th><th>Matt Pocock</th><th>pstack</th></tr>
+                <tr><td>人在哪裡</td><td>守在頭尾：動手前一題一題問清楚，完成前人親自看證據</td><td>壓到最少：能自己查的不問人，做完才抽查</td></tr>
+                <tr><td>用量</td><td>低，一家 AI 就能跑</td><td>很高，多家 AI 交叉驗收</td></tr>
+                <tr><td>適合</td><td>從零開始、想法還模糊</td><td>大型舊專案、大量修改</td></tr>
+                <tr><td>我們借什麼</td><td>前段：把需求問清楚</td><td>後段：做完要有證據、同樣的錯做成檢查</td></tr>
+              </table>
+            </div>
+            <div class="sharing-bullets" style="margin-top: 12px;">• 兩包原始檔都讀過：Matt 39 支、pstack 59 支
+• 先不收：能自己做就不問人、中途壞掉沒關係、驗收全過自動合併。跟我們「上傳前先問人」的做法搭不起來，等組內流程更完整再評估</div>
+          </div>
+        </article>
+        <section class="sharing-section-title">
+          <h2 class="sharing-h2"><span>📥 怎麼收進知識庫</span></h2>
+        </section>
+        <article class="sharing-card">
+          <h3 class="sharing-title">Matt 和 pstack 剛好一前一後</h3>
+          <div class="sharing-desc-box">
+            <div class="compare-wrap">
+              <table class="compare-table">
+                <tr><th></th><th>Matt（動手前）</th><th>pstack（交出去前）</th></tr>
+                <tr><td>管什麼</td><td>先把你要什麼問清楚</td><td>先證明做對了才交</td></tr>
+                <tr><td>怎麼做</td><td>一次問一批，每題附建議答案；問完先講「我理解成…，對嗎？」；先講好「做到什麼樣算完成」</td><td>拿有問題的例子測、拿沒問題的例子測、看有沒有影響到別台</td></tr>
+                <tr><td>知識庫哪裡有</td><td>11/25 收進 <code>start</code>（拿到需求的入口）、問題區、<code>eli5</code></td><td>規則第 07–09 條、<code>ai-claim-check</code></td></tr>
+              </table>
+            </div>
+          </div>
+        </article>
+        <div class="projects-list">
+          <article class="project-card">
+            <div class="card-top"><div class="card-title-group"><div><h3 class="project-title">📏 規則：多 3 條，Claude 每次對話都會讀</h3></div></div></div>
+            <div class="dimensions-grid dims-1">
+              <div class="dim-box dim-reason"><div class="dim-content">• 同一招失敗兩次，回頭檢查前提、修源頭
+• 回報數字前，先確認量對東西
+• 同樣的錯講第二次，做成檢查</div></div>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="card-top"><div class="card-title-group"><div><h3 class="project-title">🗣️ 前段：把需求問清楚（參考 Matt）</h3></div></div></div>
+            <div class="dimensions-grid dims-1">
+              <div class="dim-box dim-reason"><div class="dim-content">• <code>start</code>：一輪問一批、每題附建議答案，問完先講「我理解成…」
+• <code>team-question-board</code>、<code>eli5</code>：最重要的先問、先給一句最短的答案</div></div>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="card-top"><div class="card-title-group"><div><h3 class="project-title">✅ 後段：驗收要有證據（參考 pstack）</h3></div></div></div>
+            <div class="dimensions-grid dims-1">
+              <div class="dim-box dim-reason"><div class="dim-content">• <code>ai-claim-check</code>：證據分五級，對照原始需求查漏做、多做
+• 改檔的工具：先做一組驗過，再全部做</div></div>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="card-top"><div class="card-title-group"><div><h3 class="project-title">✂️ 寫法與瘦身</h3></div></div></div>
+            <div class="dimensions-grid dims-1">
+              <div class="dim-box dim-reason"><div class="dim-content">• 新增〈中文寫作規則〉：刪掉 AI 腔
+• 規則檔拿掉重複又過期的 skill 總表，從約 31KB 降到約 18KB</div></div>
+            </div>
+          </article>
+        </div>
+        <section class="sharing-section-title">
+          <h2 class="sharing-h2"><span>📈 改版後看得到的做法（11/25～12/3）</span></h2>
+        </section>
+        <article class="sharing-card">
+          <h3 class="sharing-title">💬 AI 自己說有用到的例子</h3>
+          <div class="sharing-desc-box">
+            <div class="sharing-bullets">• 量過才說「好了」：影片對齊節奏，先實際播放量秒數，量到差 0.09 秒再修一次
+• 比對過才回答：10 個關鍵姿勢跟 Spine 成品同一秒並排比對，不用猜的
+• 同一個漏洞一起修：比對工具發現的誤判，順著查到修順工具也有，兩支一起補
+• 同樣的錯做成檢查：Codex 和 Claude 各做一支重複的 skill，改成程式自動接同一份
+• 不把功勞亂算：整理改版效果時，分成有證據／沒辦法證明／改了沒人處理三類
+• 改檔先做一組驗過再全部做、常用 skill 問完先講「我理解成…」：規則已改好，等下次用到
+⚠️ 以上是 AI 自己說有用到的，沒辦法證明是這些 skill 的幫助，還是 AI 本來就會這樣做</div>
+          </div>
+        </article>
+        <article class="sharing-card">
+          <h3 class="sharing-title">同一件事，照做前後：黃金帝國3「骨頭被 Key 住」檢查（志偉，12/3）</h3>
+          <div class="sharing-desc-box">
+            <div class="compare-wrap">
+              <table class="compare-table">
+                <tr><th></th><th>沒照 pstack（一開始）</th><th>照 pstack（提醒之後）</th></tr>
+                <tr><td>怎麼算做完</td><td>抓到戰士 9 根就說「做好了」</td><td>還要再測兩件事：一定沒問題的例子會不會亂報、別台有沒有被影響</td></tr>
+                <tr><td>看到「0」</td><td>先找個理由解釋（「資料還沒載」）</td><td>先查清楚為什麼是 0，才講</td></tr>
+                <tr><td>改了一個地方</td><td>以為只影響黃金帝國3</td><td>每一台有用到的都去看</td></tr>
+                <tr><td>結果</td><td>兩個錯一起交出去，沒發現就會一直留著</td><td>兩個錯在交出去之前就抓到、修好</td></tr>
+              </table>
+            </div>
+          </div>
+        </article>
+        <div class="projects-list">
+          <article class="project-card">
+            <div class="card-top">
+              <div class="card-title-group">
+                <div>
+                  <h3 class="project-title">⚠️ 收進來不等於會用<span class="example-tag">還要改進</span></h3>
+                </div>
+              </div>
+            </div>
+            <div class="dimensions-grid dims-1">
+              <div class="dim-box dim-status"><div class="dim-title">📌 發生什麼事</div><div class="dim-content">• 志偉那台 11/27 起就有新版，但 AI 沒有主動用，要志偉提醒才開始
+• 推測原因：新規則要 AI 自己判斷「現在該用了」，容易漏掉；補強的 skill 也要被叫起來才會跑
+• 這正是 pstack 自己講的：寫成規則 AI 會漏，做成檢查才擋得住
+• 12/3 已先補一處：驗收 skill 改成 AI 回報完成前自己先抽查，不用等人問</div></div>
+            </div>
+          </article>
+        </div>
+        <section class="sharing-section-title">
+          <h2 class="sharing-h2"><span>🧭 未來規劃（草稿）</span></h2>
+        </section>
+        <article class="sharing-card">
+          <h3 class="sharing-title">美術流程固定下來之後，每一段再看兩套還能借什麼</h3>
+          <div class="sharing-desc-box">
+            <div class="compare-wrap">
+              <table class="compare-table">
+                <tr><th>階段</th><th>組內現在有的</th><th>已經借進來的</th><th>之後可以再看的</th></tr>
+                <tr><td>① 需求</td><td><code>start</code>、問題區</td><td>一輪問一批、先複述「我理解成…」</td><td>pstack <code>/how</code>：動手前先讀懂現在怎麼運作<br>pstack <code>statechart</code>：流程畫成圖，方便審</td></tr>
+                <tr><td>② 製作</td><td>各產線 skill、Spine 改檔規矩</td><td>改檔先做一組驗過</td><td>pstack <code>/tdd</code>：先定「怎樣算對」再做<br>pstack <code>architect</code>：先定外框，別人照抄也對</td></tr>
+                <tr><td>③ 驗收</td><td><code>ai-claim-check</code>、Spine 比對工具、動畫總覽、遊戲內表演驗收</td><td>證據分五級、對照原始需求</td><td>pstack <code>/show-me-your-work</code>：做的過程留紀錄，給人抽查<br>pstack <code>/interrogate</code>：換另一家 AI 挑錯</td></tr>
+                <tr><td>④ 檢討</td><td><code>start</code> 收尾整理教訓、問題區</td><td>同樣的錯講第二次做成檢查</td><td>把各產線常犯的錯，逐一做成自動檢查</td></tr>
+                <tr><td>⑤ 每一段</td><td>多數做法寫成規則，要 AI 自己想起來</td><td>驗收 skill 改成回報前自己先抽查</td><td>把做法接到一定會跑的步驟：上傳前的檢查、交件前自動驗收，不靠 AI 記得</td></tr>
+              </table>
+            </div>
+            <div class="sharing-bullets" style="margin-top: 12px;">• 先不收的三項（能自己做就不問人、中途壞掉沒關係、自動合併），等每一段都有自動檢查之後再評估</div>
+          </div>
+        </article>
+      </main>
+
+    </div>
+
+
+    <!-- ======================================================================= -->
     <!-- 🌟 ISSUE #11 (2026.12.01 本週最新第 11 次週報) -->
     <!-- ======================================================================= -->
-    <div id="issue-11" class="issue-content-panel active">
+    <div id="issue-11" class="issue-content-panel">
 
       <section class="hero-box">
         <div class="hero-meta">
