@@ -204,6 +204,27 @@ body {
   color: #0f172a;
 }
 
+/* 推廣中的項目：底色、粗框、標題放大 */
+.project-card.is-featured, .sharing-card.is-featured {
+  background: linear-gradient(135deg, rgba(255, 244, 222, 0.97), rgba(255, 252, 245, 0.97));
+  border: 3px solid var(--accent-amber);
+  box-shadow: 0 0 0 6px rgba(184, 134, 78, 0.14), var(--shadow-soft);
+}
+.is-featured .project-title, .is-featured .sharing-title {
+  font-size: 1.75rem;
+  color: #7a4e1c;
+}
+.feature-ribbon {
+  display: inline-block;
+  background: var(--accent-amber);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.9rem;
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
 /* 期內分區標題 */
 .group-section-title {
   margin-top: 14px;
@@ -1308,11 +1329,12 @@ footer {
             </div>
           </article>
           <!-- ✏️ Issue #12 - 重點項目 11：工具總覽：依製作者篩選、點名稱就複製 -->
-          <article class="project-card">
+          <article class="project-card is-featured">
             <div class="card-top">
               <div class="card-title-group">
                 <div class="rank-badge">11</div>
                 <div>
+                  <div class="feature-ribbon">⭐ 推廣中｜知識庫越來越大，先用這個快速找到要用的工具</div>
                   <h3 class="project-title">🗂️ 工具總覽：依製作者篩選、點名稱就複製</h3>
                   <div class="project-badges">
                     <span class="badge badge-dev">👤 開發者：兔兔</span>
@@ -1463,7 +1485,8 @@ footer {
           <h2 class="sharing-h2"><span>🤝 跨部門 AI 技巧與經驗分享</span></h2>
         </section>
 
-        <article class="sharing-card">
+        <article class="sharing-card is-featured">
+          <div class="feature-ribbon">⭐ 推廣中｜知識庫越來越大，收到工作不知道用哪支，說「開工」讓 Claude 幫你挑</div>
           <h3 class="sharing-title">💡 收到工作先說「開工」：用 start 和不用的差別</h3>
           <div class="software-row">
             <span class="software-label">🛠️ 使用軟體 / 工具：</span>
