@@ -5,7 +5,991 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI 美術 Agent 週報 (AI Art Weekly Report)</title>
   <meta name="description" content="AI 美術 Agent 開發與應用每週重點項目與 AI 技巧分享報告" />
-  <link rel="stylesheet" href="css/style.css" />
+  <style>
+/* ==========================================================================
+   AI Art Weekly Report - Warm Earth Wabi-Sabi Morandi Palette
+   (方案 1：大地莫蘭迪質感 - 米白紙感 + 抹茶綠 / 赤陶紅 / 暖棕金)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Shippori+Mincho:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap');
+
+:root {
+  --bg-main: #f5f0e8;
+  --bg-sub: #ede8df;
+  --bg-card: rgba(255, 255, 255, 0.72);
+  --bg-card-hover: rgba(255, 255, 255, 0.92);
+  --border-color: rgba(28, 28, 30, 0.10);
+  --border-active: rgba(124, 154, 110, 0.4);
+  
+  --text-main: #1c1c1e;
+  --text-muted: #6b6560;
+  --text-dim: #8e8882;
+  
+  /* Primary Morandi Color Palette */
+  --accent-matcha: #7c9a6e;      /* 抹茶綠 */
+  --accent-terracotta: #c1654a;  /* 赤陶紅 */
+  --accent-teal: #4a7c6e;        /* 深青綠 */
+  --accent-amber: #b8864e;       /* 暖棕金 */
+  --accent-blue: #4a7fc1;        /* 薄霧藍 */
+  
+  --shadow-soft: 0 4px 20px rgba(100, 80, 60, 0.08);
+  --shadow-hover: 0 10px 32px rgba(100, 80, 60, 0.14);
+  --card-radius: 18px;
+  --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Noto Sans TC', -apple-system, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.65;
+  background-image:
+    radial-gradient(ellipse at 10% 20%, rgba(124,154,110,0.08) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 80%, rgba(193,101,74,0.07) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 50%, rgba(184,134,78,0.05) 0%, transparent 70%);
+}
+
+/* Background Animated Water-Ink Blurs */
+.bg-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(28, 28, 30, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(28, 28, 30, 0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.25;
+  animation: floatOrb 20s ease-in-out infinite alternate;
+}
+
+.orb-1 { width: 500px; height: 500px; background: #a8c49a; top: -120px; left: -100px; }
+.orb-2 { width: 550px; height: 550px; background: #d4937a; bottom: -150px; right: -100px; animation-delay: -7s; }
+.orb-3 { width: 400px; height: 400px; background: #c8b888; top: 40%; left: 50%; transform: translate(-50%, -50%); animation-delay: -14s; }
+
+@keyframes floatOrb {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(40px, 25px) scale(1.08); }
+  100% { transform: translate(-30px, 45px) scale(0.95); }
+}
+
+/* Main Layout */
+.app-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+/* Top Navbar Header */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 24px;
+  backdrop-filter: blur(16px);
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* Markdown Viewer & Tabs Styling */
+.md-tab-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.md-tab {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.md-tab:hover {
+  background: rgba(124, 154, 110, 0.15);
+  border-color: rgba(124, 154, 110, 0.4);
+  color: var(--accent-matcha);
+}
+
+.md-tab.active {
+  background: var(--accent-matcha);
+  border-color: var(--accent-matcha);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(124, 154, 110, 0.3);
+}
+
+.md-viewer-panel {
+  display: none;
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 24px 30px;
+  max-height: 520px;
+  overflow-y: auto;
+  color: #1e293b;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.md-viewer-panel.active {
+  display: block;
+  animation: fadeIn 0.25s ease;
+}
+
+.md-viewer-panel h1, .md-viewer-panel h2, .md-viewer-panel h3 {
+  color: #0f172a;
+  margin-top: 18px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 6px;
+}
+
+.md-viewer-panel blockquote {
+  background: #f8fafc;
+  border-left: 4px solid #7c9a6e;
+  padding: 10px 16px;
+  margin: 12px 0;
+  color: #475569;
+  border-radius: 0 6px 6px 0;
+}
+
+.md-viewer-panel table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  font-size: 0.88rem;
+}
+
+.md-viewer-panel th, .md-viewer-panel td {
+  border: 1px solid #cbd5e1;
+  padding: 8px 12px;
+  text-align: left;
+}
+
+.md-viewer-panel th {
+  background: #f1f5f9;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* 期內分區標題 */
+.group-section-title {
+  margin-top: 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--accent-amber);
+}
+.group-h2 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+/* AI Skill Sharing Section & Card Styling */
+.sharing-section-title {
+  margin-top: 50px;
+  margin-bottom: 24px;
+  padding-top: 30px;
+  border-top: 2px dashed var(--border-color);
+}
+
+.sharing-h2 {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--accent-amber);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sharing-card {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(184, 134, 78, 0.25);
+  border-left: 5px solid var(--accent-amber);
+  border-radius: var(--card-radius);
+  padding: 30px 36px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow-soft);
+  transition: var(--transition);
+}
+
+.sharing-card:hover {
+  border-color: rgba(184, 134, 78, 0.45);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.sharing-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.software-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.software-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge-software {
+  background: rgba(184, 134, 78, 0.12);
+  color: var(--accent-amber);
+  border: 1px solid rgba(184, 134, 78, 0.3);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 6px;
+}
+
+.sharing-desc-box {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin-bottom: 20px;
+}
+
+.sharing-desc-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.sharing-bullets {
+  font-size: 0.92rem;
+  color: var(--text-main);
+  line-height: 1.75;
+  white-space: pre-line;
+}
+
+.example-frame-wrapper {
+  margin-top: 16px;
+}
+
+.example-frame-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-amber);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Issue Tab Switcher Bar */
+.issue-tab-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.tab-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.issue-tab {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  padding: 8px 18px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.issue-tab:hover {
+  background: rgba(124, 154, 110, 0.15);
+  border-color: rgba(124, 154, 110, 0.4);
+  color: var(--accent-matcha);
+}
+
+.issue-tab.active {
+  background: var(--accent-matcha);
+  border-color: var(--accent-matcha);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(124, 154, 110, 0.35);
+}
+
+.issue-content-panel {
+  display: none;
+}
+
+.issue-content-panel.active {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.no-media-placeholder {
+  background: rgba(28, 28, 30, 0.04);
+  border: 1px dashed var(--border-color);
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-badge {
+  background: var(--accent-matcha);
+  color: #ffffff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.72rem;
+  padding: 5px 12px;
+  border-radius: 6px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 10px rgba(124, 154, 110, 0.35);
+}
+
+.brand-title {
+  font-family: 'Shippori Mincho', 'Noto Sans TC', serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: 0.02em;
+}
+
+.btn-action {
+  background: rgba(124, 154, 110, 0.12);
+  border: 1px solid rgba(124, 154, 110, 0.3);
+  color: var(--accent-matcha);
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--transition);
+}
+
+.btn-action:hover {
+  background: var(--accent-matcha);
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(124, 154, 110, 0.35);
+  transform: translateY(-1px);
+}
+
+/* Hero Section */
+.hero-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  padding: 38px 44px;
+  backdrop-filter: blur(20px);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 40px;
+  box-shadow: var(--shadow-soft);
+}
+
+.hero-box::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 4px;
+  background: linear-gradient(90deg, var(--accent-matcha), var(--accent-terracotta), var(--accent-amber));
+}
+
+.hero-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.issue-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.issue-label {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.issue-badge-text {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--accent-matcha);
+  background: rgba(124, 154, 110, 0.12);
+  padding: 4px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(124, 154, 110, 0.3);
+}
+
+.select-dropdown {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  outline: none;
+  transition: var(--transition);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.select-dropdown:hover, .select-dropdown:focus {
+  border-color: var(--accent-matcha);
+  box-shadow: 0 0 0 3px rgba(124, 154, 110, 0.18);
+}
+
+.date-tag {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.date-tag span {
+  color: var(--accent-matcha);
+  font-weight: 700;
+}
+
+.hero-title {
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+  font-weight: 900;
+  line-height: 1.25;
+  margin-bottom: 12px;
+  color: var(--text-main);
+}
+
+.hero-desc {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 920px;
+  line-height: 1.7;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-color);
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 16px 20px;
+  text-align: center;
+}
+
+.stat-number {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: var(--accent-terracotta);
+  line-height: 1.1;
+}
+
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 4px;
+}
+
+/* Section Header */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.section-h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.badge-top3 {
+  background: rgba(124, 154, 110, 0.15);
+  color: var(--accent-matcha);
+  border: 1px solid rgba(124, 154, 110, 0.3);
+  font-size: 0.78rem;
+  padding: 3px 12px;
+  border-radius: 20px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+}
+
+/* Projects Cards List */
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.project-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  backdrop-filter: blur(20px);
+  padding: 32px 38px;
+  position: relative;
+  transition: var(--transition);
+  box-shadow: var(--shadow-soft);
+}
+
+.project-card:hover {
+  border-color: var(--border-active);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+/* Project Card Header */
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 24px;
+}
+
+.card-title-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.rank-badge {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: var(--accent-matcha);
+  background: rgba(124, 154, 110, 0.12);
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(124, 154, 110, 0.3);
+  flex-shrink: 0;
+}
+
+.project-title {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.3;
+}
+
+.project-badges {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+/* Badges & Tag Pills */
+.badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 6px;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.badge-dev    { background: rgba(184, 134, 78, 0.15); color: var(--accent-amber); border: 1px solid rgba(184, 134, 78, 0.35); font-weight: 700; }
+.cat-ui    { background: rgba(193, 101, 74, 0.12); color: var(--accent-terracotta); border: 1px solid rgba(193, 101, 74, 0.28); }
+.cat-spine { background: rgba(74, 124, 110, 0.12); color: var(--accent-teal); border: 1px solid rgba(74, 124, 110, 0.28); }
+.cat-3d    { background: rgba(124, 154, 110, 0.14); color: var(--accent-matcha); border: 1px solid rgba(124, 154, 110, 0.3); }
+
+.badge-success { background: rgba(124, 154, 110, 0.18); color: var(--accent-matcha); border: 1px solid rgba(124, 154, 110, 0.35); }
+.badge-wip     { background: rgba(74, 124, 110, 0.14); color: var(--accent-teal); border: 1px solid rgba(74, 124, 110, 0.3); }
+.badge-verify  { background: rgba(184, 134, 78, 0.14); color: var(--accent-amber); border: 1px solid rgba(184, 134, 78, 0.3); }
+
+.progress-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 180px;
+}
+
+.progress-track {
+  flex: 1;
+  height: 8px;
+  background: rgba(28, 28, 30, 0.08);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-matcha), var(--accent-teal));
+  border-radius: 10px;
+  transition: width 0.8s ease;
+}
+
+.progress-num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--accent-matcha);
+}
+
+/* 4-Dimension Grid Layout */
+.dimensions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.dim-box {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 22px 24px;
+  transition: var(--transition);
+}
+
+.dim-box:hover {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(28, 28, 30, 0.18);
+}
+
+.dim-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.dim-reason .dim-title     { color: var(--accent-blue); }
+.dim-status .dim-title     { color: var(--accent-matcha); }
+.dim-bottleneck .dim-title { color: var(--accent-terracotta); }
+.dim-goals .dim-title      { color: var(--accent-teal); }
+
+/* Special Styling for Bottleneck and Goals */
+.dim-bottleneck {
+  background: rgba(193, 101, 74, 0.05);
+  border: 1px solid rgba(193, 101, 74, 0.22);
+}
+
+.dim-goals {
+  background: rgba(74, 124, 110, 0.05);
+  border: 1px solid rgba(74, 124, 110, 0.22);
+}
+
+.dim-content {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+.goals-ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.goals-ul li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.goals-ul li::before {
+  content: '🎯';
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Video & Media Showcase Box */
+.media-box-wrapper {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--border-color);
+}
+
+.media-header-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-matcha);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.media-box {
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #121418;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 8px 24px rgba(100, 80, 60, 0.12);
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.media-box video,
+.media-box img {
+  width: 100%;
+  height: auto;
+  max-height: 80vh;
+  object-fit: contain;
+  display: block;
+}
+
+/* Modal Overlay for Weekly Generator */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(28, 28, 30, 0.6);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.modal-backdrop.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-window {
+  background: #fdfbf7;
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  width: 100%;
+  max-width: 840px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 36px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.modal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.modal-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--accent-matcha);
+}
+
+.close-x {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+.form-row {
+  margin-bottom: 16px;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.input-ctrl, .textarea-ctrl {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input-ctrl:focus, .textarea-ctrl:focus {
+  border-color: var(--accent-matcha);
+  box-shadow: 0 0 0 3px rgba(124, 154, 110, 0.15);
+}
+
+.code-box {
+  background: #1c1c1e;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 16px;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.82rem;
+  color: #a8c49a;
+  white-space: pre-wrap;
+  word-break: break-all;
+  max-height: 240px;
+  overflow-y: auto;
+  margin-top: 14px;
+}
+
+footer {
+  text-align: center;
+  padding: 40px 0 20px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-color);
+  margin-top: 60px;
+}
+
+@media (max-width: 860px) {
+  .dimensions-grid { grid-template-columns: 1fr; }
+  .hero-box { padding: 28px 24px; }
+  .project-card { padding: 24px 20px; }
+}
+
+/* 🧩 SKILL 叫法（Issue #08 起） */
+.skill-call-row {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent-teal);
+  line-height: 1.6;
+}
+.skill-call-row code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.82rem;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(74, 124, 110, 0.12);
+  border: 1px solid rgba(74, 124, 110, 0.28);
+  user-select: all;
+}
+
+/* 特刊：知識庫升級報告 */
+.kpi-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.kpi-tile { flex: 1 1 110px; background: #fff; border-radius: 14px; padding: 12px 10px; text-align: center; border-top: 5px solid var(--accent-matcha); box-shadow: var(--shadow-soft); }
+.kpi-num { font-size: 2rem; font-weight: 900; line-height: 1.1; color: var(--text-main); }
+.kpi-unit { font-size: 0.82rem; font-weight: 700; color: var(--text-muted); margin-top: 2px; }
+.special-lead { margin-top: 8px; font-size: 0.95rem; color: var(--text-muted); }
+.special-video { margin-bottom: 22px; }
+.dims-3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 860px) { .dims-3 { grid-template-columns: 1fr; } }
+.dims-1 { grid-template-columns: 1fr; }
+
+/* 特刊：pstack × Matt 應用報告（對照表） */
+.compare-wrap { overflow-x: auto; margin-top: 4px; }
+.compare-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; line-height: 1.6; background: #fff; border-radius: 12px; overflow: hidden; }
+.compare-table th, .compare-table td { padding: 10px 12px; border-bottom: 1px solid rgba(0,0,0,0.07); text-align: left; vertical-align: top; }
+.compare-table th { background: rgba(74, 124, 110, 0.10); font-weight: 800; color: var(--text-main); white-space: nowrap; }
+.compare-table td:first-child { font-weight: 700; white-space: nowrap; }
+.compare-table code { font-family: Consolas, "Courier New", monospace; font-size: 0.82rem; padding: 0 4px; border-radius: 4px; background: rgba(74, 124, 110, 0.10); }
+.example-tag { display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(74, 124, 110, 0.12); color: var(--accent-teal); margin-left: 6px; vertical-align: middle; }
+  </style>
 </head>
 <body>
 
@@ -30,7 +1014,8 @@
     <div class="issue-tab-bar">
       <label for="issueSelect" class="tab-label">週報期數：</label>
       <select id="issueSelect" class="select-dropdown" onchange="switchIssueDropdown(this.value)">
-        <option value="special-pstack" selected>特刊：pstack × Matt 應用報告 (2026.12)</option>
+        <option value="issue-12" selected>Issue #12 (2026.12.08)</option>
+        <option value="special-pstack">特刊：pstack × Matt 應用報告 (2026.12)</option>
         <option value="issue-11">Issue #11 (2026.12.01)</option>
         <option value="issue-10">Issue #10 (2026.11.24)</option>
         <option value="issue-09">Issue #09 (2026.11.17)</option>
@@ -47,9 +1032,553 @@
     </div>
 
     <!-- ======================================================================= -->
+    <!-- 🌟 ISSUE #12 (2026.12.08 本週最新第 12 次週報) -->
+    <!-- ======================================================================= -->
+    <div id="issue-12" class="issue-content-panel active">
+
+      <section class="hero-box">
+        <div class="hero-meta">
+          <div class="issue-selector">
+            <span class="issue-label">週別：</span>
+            <span class="issue-badge-text">Issue #12 (2026-W50)</span>
+          </div>
+        </div>
+        <h2 class="hero-title">AI 美術 Agent 週報 Issue #12<br />換皮從設計到驗收</h2>
+        <p class="hero-desc">
+          本期介紹 12/1～12/15 的 16 項更新，分三區：研一換皮流程（SOP、Intro 換皮素材包、遊戲內表演驗收）、工具（AI 做 Spine 入口、美術字三支、美術部小助理、火序列圖等）、其他同事的工具（SPIN 鈕、Herdr 工作台、美術部外掛、紅茶的 Blender 與 3ds Max），並分享收到工作先說「開工」、下班讓 AI 自動跑，以及商用研五／研七的三個做法。
+        </p>
+      </section>
+
+      <main>
+        <div class="projects-list">
+
+          <section class="group-section-title"><h2 class="group-h2">🧭 研一換皮流程：從設計到驗收</h2></section>
+          <!-- ✏️ Issue #12 - 重點項目 1：研一 SLOT 完整製作 SOP -->
+          <article class="project-card">
+            <div class="card-top">
+              <div class="card-title-group">
+                <div class="rank-badge">01</div>
+                <div>
+                  <h3 class="project-title">📋 研一 SLOT 完整製作 SOP</h3>
+                  <div class="project-badges">
+                    <span class="badge badge-dev">👤 開發者：彭雁</span>
+                    <span class="badge cat-ui">流程</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="dimensions-grid">
+              <div class="dim-box dim-reason"><div class="dim-title">💡 開發原因</div><div class="dim-content">• 研一每台做法散在各案例裡，新人不知道從接案到歸檔要做哪些事、做到什麼程度才算過</div></div>
+              <div class="dim-box dim-status"><div class="dim-title">🚀 目前狀態</div><div class="dim-content">• 七個步驟：接案收舊版、拼版定案、拆圖、Spine、裝進 Creator、局況驗證、歸檔
+• 每一步都寫「過關要附什麼證據」，另有常見問題先查哪裡、交接表
+• 附神翼財寶的整合與驗證案例</div></div>
+            </div>
+            <div class="media-box-wrapper">
+              <div class="media-header-label">🎬 成果展示（待補影片／截圖）</div>
+            </div>
+          </article>
+          <!-- ✏️ Issue #12 - 重點項目 2：Intro 換皮素材包：交美術部、回檔自己驗 -->
+          <article class="project-card">
+            <div class="card-top">
+              <div class="card-title-group">
+                <div class="rank-badge">02</div>
+                <div>
+                  <h3 class="project-title">📦 Intro 換皮素材包：交美術部、回檔自己驗</h3>
+                  <div class="project-badges">
+                    <span class="badge badge-dev">👤 開發者：兔兔</span>
+                    <span class="badge cat-ui">SLOT / 換皮</span>
+                  </div>
+                  <div class="skill-call-row">🧩 怎麼叫：跟 Claude 說「幫我打包 Intro 頁給美術部」（SKILL：<code>intro-reskin-pack</code>）</div>
+                </div>
+              </div>
+            </div>
+            <div class="dimensions-grid">
+              <div class="dim-box dim-reason"><div class="dim-title">💡 開發原因</div><div class="dim-content">• Intro 頁是美術部做的，以前交件、回檔、換進遊戲都要來回對檔名和位置</div></div>
+              <div class="dim-box dim-status"><div class="dim-title">🚀 目前狀態</div><div class="dim-content">• 從遊戲專案一次產生素材包：拆好的素材、說明卡 PSD、專屬「回檔比對.bat」
+• 美術部把做好的資料夾拖上去，自動對檔名、打開比對網頁，左舊右新、照遊戲播動畫
+• 回檔後再叫這支，把新圖照遊戲路徑換回 Creator</div></div>
+            </div>
+            <div class="media-box-wrapper">
+              <div class="media-header-label">🎬 成果展示（待補影片／截圖）</div>
+            </div>
+          </article>
+          <!-- ✏️ Issue #12 - 重點項目 3：遊戲內表演驗收：叫遊戲自己演 -->
+          <article class="project-card">
+            <div class="card-top">
+              <div class="card-title-group">
+                <div class="rank-badge">03</div>
+                <div>
+                  <h3 class="project-title">🎬 遊戲內表演驗收：叫遊戲自己演</h3>
+                  <div class="project-badges">
+                    <span class="badge badge-dev">👤 開發者：兔兔</span>
+                    <span class="badge cat-ui">SLOT / 換皮</span>
+                  </div>
+                  <div class="skill-call-row">🧩 怎麼叫：跟 Claude 說「演 FG 結算給我看」（SKILL：<code>creator-show-check</code>）</div>
+                </div>
+              </div>
+            </div>
+            <div class="dimensions-grid">
+              <div class="dim-box dim-reason"><div class="dim-title">💡 開發原因</div><div class="dim-content">• 換好的 Spine 要看在遊戲裡對不對，真的轉出免遊、BigWin 要靠運氣或作弊碼，很慢</div></div>
+              <div class="dim-box dim-status"><div class="dim-title">🚀 目前狀態</div><div class="dim-content">• 打開 Creator 本機預覽，直接叫遊戲演某一段（FG 結算、進免遊、BigWin、JP、加局）
+• 畫面、順序、秒數、音效都是遊戲本身的，可以當最後的標準
+• 可切繁／簡／英、橫直版，演完報秒數
+• 12/11 改成每款都能用的找表演做法，補上熔岩爆發免遊三段的例子</div></div>
+            </div>
+            <div class="media-box-wrapper">
+              <div class="media-header-label">🎬 成果展示（待補影片／截圖）</div>
+            </div>
+          </article>
+          <section class="group-section-title"><h2 class="group-h2">🧰 工具</h2></section>
+          <!-- ✏️ Issue #12 - 重點項目 4：spine-ai-make：AI 做 Spine 的入口 -->
+          <article class="project-card">
+            <div class="card-top">
+              <div class="card-title-group">
+                <div class="rank-badge">04</div>
+                <div>
+                  <h3 class="project-title">🦴 spine-ai-make：AI 做 Spine 的入口</h3>
+                  <div class="project-badges">
+                    <span class="badge badge-dev">👤 開發者：兔兔、志偉</span>
+                    <span class="badge cat-ui">Spine</span>
+                  </div>
+                  <div class="skill-call-row">🧩 怎麼叫：跟 Claude 說「AI 做 Spine，這件事該用哪支」（SKILL：<code>spine-ai-make</code>）</div>
+                </div>
+              </div>
+            </div>
+            <div class="dimensions-grid">
+              <div class="dim-box dim-reason"><div class="dim-title">💡 開發原因</div><div class="dim-content">• Spine 相關的 skill 越來越多，不知道一件事該接哪支；做過的經驗散在各處</div></div>
+              <div class="dim-box dim-status"><div class="dim-title">🚀 目前狀態</div><div class="dim-content">• 先查動作資料庫和 ArtStock 找參考，表演先畫關鍵姿勢 GIF 確認才動手
+• 收進刷光、火焰火花、做不像時先生 AI 影片定方向等經驗
+• 附一張 Spine 相關 skill 地圖；志偉 12/11 加了照參考影片算關鍵格的做法</div></div>
+            </div>
+            <div class="media-box-wrapper">
+              <div class="media-header-label">🎬 成果展示（待補影片／截圖）</div>
+            </div>
+          </article>
+          <!-- ✏️ Issue #12 - 重點項目 5：美術字照工作拆成三支 -->
+          <article class="project-card">
+            <div class="card-top">
+              <div class="card-title-group">
+                <div class="rank-badge">05</div>
+                <div>
+                  <h3 class="project-title">🔤 美術字照工作拆成三支</h3>
+                  <div class="project-badges">
+                    <span class="badge badge-dev">👤 開發者：兔兔</span>
+                    <span class="badge cat-ui">美術字</span>
+                  </div>
+                  <div class="skill-call-row">🧩 怎麼叫：跟 Claude 說「這張標題換成英文，風格跟原版一樣」（SKILL：<code>lettering-localize</code>）</div>
+                </div>
+              </div>
+            </div>
+            <div class="dimensions-grid">
+              <div class="dim-box dim-reason"><div class="dim-title">💡 開發原因</div><div class="dim-content">• 原本一支包全部，新做的字、換語系、FNT 字表混在一起，說明太長</div></div>
+              <div class="dim-box dim-status"><div class="dim-title">🚀 目前狀態</div><div class="dim-content">• 拆成三支：新做的字套風格、美術字換語系、FNT 字表套風格
+• 換語系接上自動驗收和三語總覽圖；找字型順序改成 PSD → 這台 → 公電字型庫
+• 目前結合 4 家的做法：研四名語的 AI 畫字流程、網頁組的多語系產圖做法、美術部苡鳳的字體風格外掛、研二企劃伊恩的捕魚機三語字圖經驗</div></div>
+            </div>
+            <div class="media-box-wrapper">
+              <div class="media-header-label">🎬 成果展示（待補影片／截圖）</div>
+            </div>
+          </article>
+          <!-- ✏️ Issue #12 - 重點項目 6：美術部小助理接上 Claude：算圖多一個選項 -->
+          <article class="project-card">
+            <div class="card-top">
+              <div class="card-title-group">
+                <div class="rank-badge">06</div>
+                <div>
+                  <h3 class="project-title">🌐 美術部小助理接上 Claude：算圖多一個選項</h3>
+                  <div class="project-badges">
+                    <span class="badge badge-dev">👤 開發者：美術部（兔兔接上 Claude）</span>
+                    <span class="badge cat-ui">生圖 / 素材</span>
+                  </div>
+                  <div class="skill-call-row">🧩 怎麼叫：接上後要算圖、去背、放大時，跟 Claude 說「用美術部小助理算」；接法看知識庫〈美術部小助理-接上Claude〉</div>
+                </div>
+              </div>
+            </div>
+            <div class="dimensions-grid">
+              <div class="dim-box dim-reason"><div class="dim-title">💡 開發原因</div><div class="dim-content">• 美術部小助理（部門網站）有很多調好的算圖流程：換模型生圖、去背、擴圖、放大補細節、拆層
+• 之前要自己開網頁一個一個點，Claude 叫不到</div></div>
+              <div class="dim-box dim-status"><div class="dim-title">🚀 目前狀態</div><div class="dim-content">• 接上後 Claude 直接叫得到：12/11 實測直接生圖 44 秒，成果存進網站的「檔案管理」
+• 全組規則：要算圖、修圖、去背、放大、拆層時，Claude 會把美術部小助理跟 Magnific、Codex 一起列成選項
+• 換皮流程每一步能接網站的哪個流程已經列好</div></div>
+            </div>
+            <div class="media-box-wrapper">
+              <div class="media-header-label">🎬 成果展示（待補影片／截圖）</div>
+            </div>
+          </article>
+          <!-- ✏️ Issue #12 - 重點項目 7：火序列圖產生器 -->
+          <article class="project-card">
+            <div class="card-top">
+              <div class="card-title-group">
+                <div class="rank-badge">07</div>
+                <div>
+                  <h3 class="project-title">🔥 火序列圖產生器</h3>
+                  <div class="project-badges">
+                    <span class="badge badge-dev">👤 開發者：兔兔</span>
+                    <span class="badge cat-ui">雙擊工具</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="dimensions-grid">
+              <div class="dim-box dim-reason"><div class="dim-title">💡 開發原因</div><div class="dim-content">• 火焰序列圖每次都要找素材或手做，很難剛好循環</div></div>
+              <div class="dim-box dim-status"><div class="dim-title">🚀 目前狀態</div><div class="dim-content">• 雙擊打開，拉滑桿調火焰，輸出透明的循環序列圖
+• 附序列圖素材庫，做過的都能翻</div></div>
+            </div>
+            <div class="media-box-wrapper">
+              <div class="media-header-label">🎬 成果展示（待補影片／截圖）</div>
+            </div>
+          </article>
+          <!-- ✏️ Issue #12 - 重點項目 8：快速影片剪輯：取代 MP4 轉 GIF -->
+          <article class="project-card">
+            <div class="card-top">
+              <div class="card-title-group">
+                <div class="rank-badge">08</div>
+                <div>
+                  <h3 class="project-title">🎞️ 快速影片剪輯：取代 MP4 轉 GIF</h3>
+                  <div class="project-badges">
+                    <span class="badge badge-dev">👤 開發者：兔兔</span>
+                    <span class="badge cat-ui">雙擊工具</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="dimensions-grid">
+              <div class="dim-box dim-reason"><div class="dim-title">💡 開發原因</div><div class="dim-content">• 反饋文件要放影片片段，但影片不能上傳外部網站；舊的 MP4 轉 GIF 工具只能轉、不能剪</div></div>
+              <div class="dim-box dim-status"><div class="dim-title">🚀 目前狀態</div><div class="dim-content">• 雙擊打開就能用：切段、刪段、變速倒放、加字、裁畫面
+• 存成 MP4 或 GIF，全程在自己電腦上處理
+• 舊的 MP4 轉 GIF 工具已經拿掉</div></div>
+            </div>
+            <div class="media-box-wrapper">
+              <div class="media-header-label">🎬 成果展示：操作示範</div>
+              <div class="media-box">
+                <video src="Issue %2312 (2026-W50)/快速影片剪輯.mp4" controls muted loop playsinline style="width: 100%; display: block;"></video>
+              </div>
+            </div>
+          </article>
+          <!-- ✏️ Issue #12 - 重點項目 9：3D 模型檢查工具 -->
+          <article class="project-card">
+            <div class="card-top">
+              <div class="card-title-group">
+                <div class="rank-badge">09</div>
+                <div>
+                  <h3 class="project-title">🧊 3D 模型檢查工具</h3>
+                  <div class="project-badges">
+                    <span class="badge badge-dev">👤 開發者：兔兔</span>
+                    <span class="badge cat-3d">3D</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="dimensions-grid">
+              <div class="dim-box dim-reason"><div class="dim-title">💡 開發原因</div><div class="dim-content">• 外包多半只有 3ds Max，沒裝 Blender 就跑不了檢查</div></div>
+              <div class="dim-box dim-status"><div class="dim-title">🚀 目前狀態</div><div class="dim-content">• 找不到 Blender 時，自動改用 Max 2021 附的 Python 直接讀 FBX
+• 不開 Max、不佔授權
+• 用兩個真檔和四個故意出錯的 FBX 驗過</div></div>
+            </div>
+            <div class="media-box-wrapper">
+              <div class="media-header-label">🎬 成果展示（待補影片／截圖）</div>
+            </div>
+          </article>
+          <!-- ✏️ Issue #12 - 重點項目 10：工具 UX 精簡：讓新手一看就會 -->
+          <article class="project-card">
+            <div class="card-top">
+              <div class="card-title-group">
+                <div class="rank-badge">10</div>
+                <div>
+                  <h3 class="project-title">✂️ 工具 UX 精簡：讓新手一看就會</h3>
+                  <div class="project-badges">
+                    <span class="badge badge-dev">👤 開發者：兔兔</span>
+                    <span class="badge cat-ui">工具</span>
+                  </div>
+                  <div class="skill-call-row">🧩 怎麼叫：跟 Claude 說「這個工具說明太多，幫我精簡」（SKILL：<code>tool-ux-simplifier</code>）</div>
+                </div>
+              </div>
+            </div>
+            <div class="dimensions-grid">
+              <div class="dim-box dim-reason"><div class="dim-title">💡 開發原因</div><div class="dim-content">• 內部工具、報告網頁越加越多說明，按鈕名稱和樣子各做各的，新手看不懂</div></div>
+              <div class="dim-box dim-status"><div class="dim-title">🚀 目前狀態</div><div class="dim-content">• 刪掉重複說明、統一按鈕名稱和樣式、分清楚「處理中／完成／失敗」
+• 照新手會走的路線實際操作一次，找多餘的步驟
+• 原本的判定結果和功能不動，只改怎麼呈現</div></div>
+            </div>
+            <div class="media-box-wrapper">
+              <div class="media-header-label">🎬 成果展示（待補影片／截圖）</div>
+            </div>
+          </article>
+          <!-- ✏️ Issue #12 - 重點項目 11：工具總覽：依製作者篩選、點名稱就複製 -->
+          <article class="project-card">
+            <div class="card-top">
+              <div class="card-title-group">
+                <div class="rank-badge">11</div>
+                <div>
+                  <h3 class="project-title">🗂️ 工具總覽：依製作者篩選、點名稱就複製</h3>
+                  <div class="project-badges">
+                    <span class="badge badge-dev">👤 開發者：兔兔</span>
+                    <span class="badge cat-ui">工具</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="dimensions-grid">
+              <div class="dim-box dim-reason"><div class="dim-title">💡 開發原因</div><div class="dim-content">• 工具越來越多，想找某人做的、或要把名稱貼給 Claude 時，都要自己找、自己打字</div></div>
+              <div class="dim-box dim-status"><div class="dim-title">🚀 目前狀態</div><div class="dim-content">• 搜尋框下加「製作者」按鈕，可以跟關鍵字一起篩，會記住上次選的人
+• 卡片上的工具名稱點一下就複製，貼給 Claude 就能叫
+• 完整說明收進「看詳細」，搜尋會顯示找到幾個，上方固定區縮矮</div></div>
+            </div>
+            <div class="media-box-wrapper">
+              <div class="media-header-label">🎬 成果展示：操作示範</div>
+              <div class="media-box">
+                <video src="Issue %2312 (2026-W50)/工具總覽.mp4" controls muted loop playsinline style="width: 100%; display: block;"></video>
+              </div>
+            </div>
+          </article>
+          <section class="group-section-title"><h2 class="group-h2">🤝 其他同事的工具</h2></section>
+          <!-- ✏️ Issue #12 - 重點項目 12：SPIN 按鈕 Spine 動態：給 PSD 一個指令做完 -->
+          <article class="project-card">
+            <div class="card-top">
+              <div class="card-title-group">
+                <div class="rank-badge">12</div>
+                <div>
+                  <h3 class="project-title">🔘 SPIN 按鈕 Spine 動態：給 PSD 一個指令做完</h3>
+                  <div class="project-badges">
+                    <span class="badge badge-dev">👤 開發者：謹丞</span>
+                    <span class="badge cat-ui">Spine</span>
+                  </div>
+                  <div class="skill-call-row">🧩 怎麼叫：跟 Claude 說「這款的 SPIN 鈕 PSD 幫我做成動態」（SKILL：<code>spine-spin-button</code>）</div>
+                </div>
+              </div>
+            </div>
+            <div class="dimensions-grid">
+              <div class="dim-box dim-reason"><div class="dim-title">💡 開發原因</div><div class="dim-content">• 每款都有 SPIN 鈕，4 種狀態＋三語系，每次手拆圖、手做掃光很花時間</div></div>
+              <div class="dim-box dim-status"><div class="dim-title">🚀 目前狀態</div><div class="dim-content">• 給一張 344×344 的 PSD，自動拆圖、做 .spine、輸出、驗收、出預覽 GIF
+• 看底板有沒有裝飾自動選效果：無裝飾＝掃光＋星星；雲紋＝再加流動呼吸；符紋＝再加轉圈
+• 規格固定（ROOT 0.5、60 fps、縮小後不超過 172×172），不用每次問</div></div>
+            </div>
+            <div class="media-box-wrapper">
+              <div class="media-header-label">🎬 成果展示（待補影片／截圖）</div>
+            </div>
+          </article>
+          <!-- ✏️ Issue #12 - 重點項目 13：美術工作台 Herdr 介面 -->
+          <article class="project-card">
+            <div class="card-top">
+              <div class="card-title-group">
+                <div class="rank-badge">13</div>
+                <div>
+                  <h3 class="project-title">🖥️ 美術工作台 Herdr 介面</h3>
+                  <div class="project-badges">
+                    <span class="badge badge-dev">👤 開發者：志偉</span>
+                    <span class="badge cat-ui">工具</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="dimensions-grid">
+              <div class="dim-box dim-reason"><div class="dim-title">💡 開發原因</div><div class="dim-content">• 同時開好幾個 AI 對話，視窗散亂、不知道哪個還在跑</div></div>
+              <div class="dim-box dim-status"><div class="dim-title">🚀 目前狀態</div><div class="dim-content">• 一個畫面看所有 AI 對話，附安裝指南，全組裝得起來
+• 12/14：沒在用的 AI 自動關、可以登入第二個帳號</div></div>
+            </div>
+            <div class="media-box-wrapper">
+              <div class="media-header-label">🎬 成果展示（待補影片／截圖）</div>
+            </div>
+          </article>
+          <!-- ✏️ Issue #12 - 重點項目 14：美術部苡鳳的 4 支外掛收成 skill -->
+          <article class="project-card">
+            <div class="card-top">
+              <div class="card-title-group">
+                <div class="rank-badge">14</div>
+                <div>
+                  <h3 class="project-title">🧰 美術部苡鳳的 4 支外掛收成 skill</h3>
+                  <div class="project-badges">
+                    <span class="badge badge-dev">👤 開發者：美術部苡鳳（兔兔整理）</span>
+                    <span class="badge cat-ui">生圖 / 素材</span>
+                  </div>
+                  <div class="skill-call-row">🧩 怎麼叫：跟 Claude 說「這張幫我拆件」（SKILL：<code>layer-split-pack</code>）</div>
+                </div>
+              </div>
+            </div>
+            <div class="dimensions-grid">
+              <div class="dim-box dim-reason"><div class="dim-title">💡 開發原因</div><div class="dim-content">• 美術部有現成好用的 ChatGPT 外掛，組裡用 Claude 叫不到</div></div>
+              <div class="dim-box dim-status"><div class="dim-title">🚀 目前狀態</div><div class="dim-content">• 素材角度延伸、遊戲美術七風格、拆圖與 PS 組裝、老虎機美術生圖設定
+• 12/14 拆圖再加五條：分兩輪拆、投影算誰的、命名順序、背景補滿、關節交接處多留一圈</div></div>
+            </div>
+            <div class="media-box-wrapper">
+              <div class="media-header-label">🎬 成果展示（待補影片／截圖）</div>
+            </div>
+          </article>
+          <!-- ✏️ Issue #12 - 重點項目 15：Blender 28 支 skill＋官方 MCP 安裝說明 -->
+          <article class="project-card">
+            <div class="card-top">
+              <div class="card-title-group">
+                <div class="rank-badge">15</div>
+                <div>
+                  <h3 class="project-title">🧊 Blender 28 支 skill＋官方 MCP 安裝說明</h3>
+                  <div class="project-badges">
+                    <span class="badge badge-dev">👤 開發者：紅茶</span>
+                    <span class="badge cat-3d">3D / Blender</span>
+                  </div>
+                  <div class="skill-call-row">🧩 怎麼叫：跟 Claude 說「用 Blender 幫我做一把劍」（SKILL：<code>blender-core</code> 等 28 支）</div>
+                </div>
+              </div>
+            </div>
+            <div class="dimensions-grid">
+              <div class="dim-box dim-reason"><div class="dim-title">💡 開發原因</div><div class="dim-content">• 想叫 Claude 在 Blender 裡建模、拆 UV、上材質、綁骨、調動畫、匯出，不知道要裝什麼</div></div>
+              <div class="dim-box dim-status"><div class="dim-title">🚀 目前狀態</div><div class="dim-content">• 收進 28 支外面的 Blender skill（MIT 授權），英文原文照搬，用中文講一樣叫得到
+• 寫好安裝說明：只用 skill 不用另外裝；要 Claude 直接操作開著的 Blender 視窗，再裝官方 MCP</div></div>
+            </div>
+            <div class="media-box-wrapper">
+              <div class="media-header-label">🎬 成果展示（待補影片／截圖）</div>
+            </div>
+          </article>
+          <!-- ✏️ Issue #12 - 重點項目 16：3ds Max 工具 5 支說明＋排錯紀錄，闇影 skill 更新到 v3 -->
+          <article class="project-card">
+            <div class="card-top">
+              <div class="card-title-group">
+                <div class="rank-badge">16</div>
+                <div>
+                  <h3 class="project-title">🧱 3ds Max 工具 5 支說明＋排錯紀錄，闇影 skill 更新到 v3</h3>
+                  <div class="project-badges">
+                    <span class="badge badge-dev">👤 開發者：紅茶</span>
+                    <span class="badge cat-3d">3D / 特效</span>
+                  </div>
+                  <div class="skill-call-row">🧩 怎麼叫：說明在知識庫〈工具目錄〉；Max 出問題先查〈3ds-Max-問題排解〉</div>
+                </div>
+              </div>
+            </div>
+            <div class="dimensions-grid">
+              <div class="dim-box dim-reason"><div class="dim-title">💡 開發原因</div><div class="dim-content">• 3ds Max 自己寫的工具只有作者會用，踩過的雷散在各自的對話裡</div></div>
+              <div class="dim-box dim-status"><div class="dim-title">🚀 目前狀態</div><div class="dim-content">• 5 支寫好說明頁：C3BToFbx（遊戲 .c3b 模型轉回 FBX）、ClipBatchExporter（每個動畫片段各匯出一個 FBX）、FractureBlast（碎片炸開自動放炸彈、算強度）、GameExporterIniMaker（截圖讀出片段清單轉 .ini）、MaxMailbox（讓 Claude 讀寫 Max 場景）
+• 排錯紀錄整理成〈3ds-Max-問題排解〉
+• 闇影 4 支 skill 對應 v3.00.00，新增水晶 Shader 條目</div></div>
+            </div>
+            <div class="media-box-wrapper">
+              <div class="media-header-label">🎬 成果展示（待補影片／截圖）</div>
+            </div>
+          </article>
+
+        </div>
+
+        <section class="sharing-section-title">
+          <h2 class="sharing-h2"><span>🤝 跨部門 AI 技巧與經驗分享</span></h2>
+        </section>
+
+        <article class="sharing-card">
+          <h3 class="sharing-title">💡 收到工作先說「開工」：用 start 和不用的差別</h3>
+          <div class="software-row">
+            <span class="software-label">🛠️ 使用軟體 / 工具：</span>
+            <span class="badge-software">Claude</span>
+            <span class="badge-software">start</span>
+          </div>
+          <div class="sharing-desc-box">
+            <div class="compare-wrap">
+              <table class="compare-table">
+                <tr><th></th><th>直接叫 AI 做</th><th>先說「開工」（start）</th></tr>
+                <tr><td>開始前</td><td>照自己的理解馬上動手</td><td>先講「我理解成…，對嗎？」，一次問一批、每題附建議答案</td></tr>
+                <tr><td>用哪支工具</td><td>要自己記得叫哪支 skill</td><td>自己查 skill 目錄、流程目錄、工具目錄，把工作拆成步驟、每步標好用哪支</td></tr>
+                <tr><td>過程</td><td>做到一半才發現方向不對</td><td>步驟表給你確認了才照表一步一步做</td></tr>
+                <tr><td>做完</td><td>做完就結束</td><td>記一筆用了哪些步驟；同樣順序出現 3 次就提醒寫成流程</td></tr>
+              </table>
+            </div>
+            <div class="sharing-bullets" style="margin-top: 12px;">• 怎麼叫：拿到規格、需求單，跟 Claude 說「幫我看這份規格」「開工」「這件事要用哪支工具」</div>
+          </div>
+        </article>
+
+        <article class="sharing-card">
+          <h3 class="sharing-title">💡 下班前排好，AI 晚上自己做，隔天驗收</h3>
+          <div class="software-row">
+            <span class="software-label">🛠️ 使用軟體 / 工具：</span>
+            <span class="badge-software">Claude</span>
+            <span class="badge-software">排程</span>
+          </div>
+          <div class="sharing-desc-box">
+            <div class="sharing-desc-title">📝 技巧說明與應用亮點：</div>
+            <div class="sharing-bullets">1. 先挑適合晚上跑的：白天跟 AI 討論，不用人看畫面、做錯不會弄壞東西、結果隔天驗得了的才排（例：拿壞檔測工具、照規格做預覽網頁）
+2. 下班前先把問題問完：17:00 AI 把要問的問題和建議答案寫在卡上，下班前回答；沒回答完的卡晚上不做，晚上不停下來等人
+3. 不吃上班的額度：22:30 開工、一晚最多 3 張，開工前先算過週五重置前還夠上班用才跑
+4. 隔天驗收：做完的卡移到「跑完等你看」，每晚寫一行紀錄，說做了什麼、結果放哪
+5. 12/14 實例：一晚跑 2 張，5 小時額度只用 3%。Spine 比對網頁版用 10 個壞檔測，全部抓到、沒多報，還多發現一個誤報；雷霆金幣兩份驗證網頁也做好了</div>
+          </div>
+          <div class="example-frame-wrapper">
+            <div class="example-frame-label">🖼️ 待辦看板：「今晚跑」與「跑完等你看」</div>
+            <div class="media-box">
+              <img src="Issue %2312 (2026-W50)/下班自動跑.png" alt="下班自動跑看板" style="width: 100%; display: block; object-fit: contain;">
+            </div>
+          </div>
+          <div class="example-frame-wrapper">
+            <div class="example-frame-label">🖼️ 隔天早上看的回報：12/14 晚上自動跑完的驗收結果</div>
+            <div class="media-box">
+              <img src="Issue %2312 (2026-W50)/下班自動跑_隔天驗收.png" alt="隔天驗收成果" style="width: 100%; display: block; object-fit: contain;">
+            </div>
+          </div>
+        </article>
+        <article class="sharing-card">
+          <h3 class="sharing-title">💡 一個工作檯，營運和美術協作</h3>
+          <div class="software-row">
+            <span class="software-label">🛠️ 使用軟體 / 工具：</span>
+            <span class="badge-software">Claude</span>
+            <span class="badge-software">網頁工作台</span>
+          </div>
+          <div class="sharing-desc-box">
+            <div class="sharing-desc-title">📝 技巧說明與應用亮點（商用研五／研七分享）：</div>
+            <div class="sharing-bullets">1. 營運和美術共用一個網頁：整月進度（派工）、製作、美術審圖、素材盤點、參考圖精選都在左邊選單
+2. 需求照交付分類列好（廣宣、FB、ingame、Line 社群…），每一項寫尺寸、格式、檔名規則和交付狀態
+3. 營運確認、美術交件、待營運確認都在同一畫面看得到，不用來回傳訊息對進度
+4. 美術審圖時可以直接在網頁裡調排版（位移、縮放、看安全範圍），另存成新版本</div>
+          </div>
+          <div class="example-frame-wrapper">
+            <div class="example-frame-label">🎬 工作台操作示範</div>
+            <div class="media-box">
+              <video src="Issue %2312 (2026-W50)/商用_營運美術協作台.mp4" controls muted loop playsinline style="width: 100%; display: block;"></video>
+            </div>
+          </div>
+        </article>
+        <article class="sharing-card">
+          <h3 class="sharing-title">💡 配合 Skill：快速找出能參考的舊動畫</h3>
+          <div class="software-row">
+            <span class="software-label">🛠️ 使用軟體 / 工具：</span>
+            <span class="badge-software">Claude</span>
+            <span class="badge-software">Spine</span>
+          </div>
+          <div class="sharing-desc-box">
+            <div class="sharing-desc-title">📝 技巧說明與應用亮點（商用研五／研七分享）：</div>
+            <div class="sharing-bullets">1. 說要做的動態 → Skill 分析比對 → 列出能參考的舊動畫
+2. 比對四件事：骨架（骨頭怎麼接）、Mesh（點怎麼佈）、節奏節拍（重音和停頓）、動態曲線（key 怎麼下）
+3. 可以關掉線框對照原圖，也能切到「節奏與曲線」看拍點和 key</div>
+          </div>
+          <div class="example-frame-wrapper">
+            <div class="example-frame-label">🎬 柴犬範例：骨架、線框、節奏曲線</div>
+            <div class="media-box">
+              <video src="Issue %2312 (2026-W50)/商用_找參考動畫.mp4" controls muted loop playsinline style="width: 100%; display: block;"></video>
+            </div>
+          </div>
+        </article>
+        <article class="sharing-card">
+          <h3 class="sharing-title">💡 Spine 換皮：豬變貓也能沿用動畫</h3>
+          <div class="software-row">
+            <span class="software-label">🛠️ 使用軟體 / 工具：</span>
+            <span class="badge-software">Spine</span>
+          </div>
+          <div class="sharing-desc-box">
+            <div class="sharing-desc-title">📝 技巧說明與應用亮點（商用研五／研七分享）：</div>
+            <div class="sharing-bullets">1. 拆件不用一樣：照新角色需要來拆
+2. 輪廓不用很像：豬身可以變成貓身
+3. 動畫不用照抄：動作意思到就好
+4. 只要主要節奏差不多，就能做出新的 Spine 動畫；對照網頁裡豬貓一起播，每個動作的秒數並排比</div>
+          </div>
+          <div class="example-frame-wrapper">
+            <div class="example-frame-label">🎬 豬（原作）和貓（新）同步播放</div>
+            <div class="media-box">
+              <video src="Issue %2312 (2026-W50)/商用_Spine換皮.mp4" controls muted loop playsinline style="width: 100%; display: block;"></video>
+            </div>
+          </div>
+        </article>
+      </main>
+
+    </div>
+
+
+    <!-- ======================================================================= -->
     <!-- 🌟 特刊：pstack × Matt 應用報告 (2026.12) -->
     <!-- ======================================================================= -->
-    <div id="special-pstack" class="issue-content-panel active">
+    <div id="special-pstack" class="issue-content-panel">
 
       <section class="hero-box">
         <div class="hero-meta">
@@ -201,6 +1730,55 @@
             </div>
             <div class="sharing-bullets" style="margin-top: 12px;">• 先不收的三項（能自己做就不問人、中途壞掉沒關係、自動合併），等每一段都有自動檢查之後再評估</div>
           </div>
+        </article>
+      
+        <section class="sharing-section-title">
+          <h2 class="sharing-h2"><span>🤝 跨部門 AI 技巧與經驗分享</span></h2>
+        </section>
+
+        <!-- ✏️ AI 技巧分享 -->
+        <article class="sharing-card">
+          <h3 class="sharing-title">💡 Spine 表演先過關鍵姿勢再動手</h3>
+          <div class="software-row">
+            <span class="software-label">🛠️ 使用軟體 / 工具：</span>
+            <span class="badge-software">Claude</span>
+            <span class="badge-software">Spine</span>
+            <span class="badge-software">ArtStock</span>
+          </div>
+          <div class="sharing-desc-box">
+            <div class="sharing-desc-title">📝 技巧說明與應用亮點：</div>
+            <div class="sharing-bullets">1. 讓 AI 做 Spine 表演前，先出關鍵姿勢的 GIF 確認方向，確認了才改 Spine，避免做完才發現不是要的、整個白做
+2. 設計表演前先查參考：美術部的 AI Spine 動作資料庫＋ArtStock 舊專案，再跟「不查參考」的版本並排比較
+3. GIF 照實際時間播放，每個姿勢標名稱和秒數
+4. 目前還在測試，首案是熔岩爆發 Symbol_05（刀＋刀鞘）</div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 16px;">
+            <div class="example-frame-wrapper" style="flex: 0 1 300px; min-width: 0;">
+              <div class="example-frame-label">🖼️ 動手前：關鍵姿勢 GIF（實際時間）</div>
+              <div class="media-box">
+                <video class="sync-video" src="Issue %2311 (2026-W49)/關鍵姿勢_Symbol05_Win.mp4" muted playsinline style="width: 100%; display: block; object-fit: contain;"></video>
+              </div>
+            </div>
+            <div class="example-frame-wrapper" style="flex: 0 1 300px; min-width: 0;">
+              <div class="example-frame-label">🎬 做完：Spine 成品（Win 動作）</div>
+              <div class="media-box">
+                <video class="sync-video" src="Issue %2311 (2026-W49)/Spine成品_Symbol05_Win.mp4" muted playsinline style="width: 100%; display: block; object-fit: contain;"></video>
+              </div>
+            </div>
+          </div>
+          <script>
+            // 兩支影片同時開始、其中一支播完就一起從頭播，節奏才會對齊
+            (function () {
+              var vs = document.querySelectorAll('#special-pstack .sync-video');
+              function restart() { vs.forEach(function (v) { v.currentTime = 0; v.play().catch(function () {}); }); }
+              var ready = 0;
+              vs.forEach(function (v) {
+                v.addEventListener('ended', restart);
+                if (v.readyState >= 3) ready++; else v.addEventListener('canplaythrough', function () { if (++ready === vs.length) restart(); }, { once: true });
+              });
+              if (ready === vs.length) restart();
+            })();
+          </script>
         </article>
       </main>
 
